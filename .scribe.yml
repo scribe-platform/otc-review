@@ -148,13 +148,24 @@ collections:
         type: string
         label: What needs doing
         required: true
+        hidden: false
+        readonly: false
+        isBody: false
       - name: detail
         type: text
         label: Any detail
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: owner
         type: select
         label: Who
+        required: false
         default: OTC
+        hidden: false
+        readonly: false
+        isBody: false
         options:
           - OTC
           - Cam
@@ -163,9 +174,82 @@ collections:
       - name: done
         type: boolean
         label: Done
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: doneOn
         type: date
         label: Finished on
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
+      - name: order
+        type: number
+        label: Sort order
+        required: false
+        default: 100
+        hidden: false
+        readonly: false
+        isBody: false
+    form: false
+  - name: vendors
+    label: Shop Software
+    description: The vendors we've looked at, where each one stands, and what to ask
+      them. Edit here as demos happen.
+    path: content/vendors
+    format: yaml
+    view:
+      primary: name
+      sort: order
+      fields:
+        - name
+        - verdict
+        - buildOn
+    fields:
+      - name: name
+        type: string
+        label: Vendor
+        required: true
+      - name: what
+        type: string
+        label: What it is (one line)
+      - name: verdict
+        type: select
+        label: Where it stands
+        default: One question first
+        options:
+          - Worth a demo
+          - One question first
+          - Ruled out
+      - name: buildOn
+        type: select
+        label: Can we build MyOTC on it?
+        default: Need to ask
+        options:
+          - "Yes"
+          - Need to ask
+          - "No"
+      - name: trucks
+        type: select
+        label: Trucks and trailers
+        default: Need to ask
+        options:
+          - Built for trucks
+          - Paid add-on
+          - Cars mainly
+          - Need to ask
+          - Not a shop system
+      - name: cost
+        type: string
+        label: What it costs
+      - name: ask
+        type: text
+        label: Ask them this
+      - name: why
+        type: text
+        label: Why it stands there
       - name: order
         type: number
         label: Sort order
