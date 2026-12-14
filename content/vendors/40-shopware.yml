@@ -1,0 +1,16 @@
+name: Shop-Ware
+what: Cloud shop software for independent auto repair shops.
+verdict: One question first
+buildOn: Need to ask
+trucks: Cars mainly
+cost: Not published. Have to ask.
+ask: >-
+  Can an outside program create and change repair orders, or only read them? And can OTC be
+  approved to connect to our own account?
+why: >-
+  They publish their instructions openly, which is a good sign and rare in this market. Repair
+  orders are in there - what we can't tell from outside is how much an outside program is
+  allowed to change. They also make you get approved as a partner before you can connect,
+  even to your own account. Workable, but it's a door someone has to open for us. Cars only,
+  same gap as Tekmetric.
+order: 40

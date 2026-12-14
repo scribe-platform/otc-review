@@ -1,0 +1,11 @@
+name: AutoLeap
+what: Cloud shop software for independent auto repair shops.
+verdict: Ruled out
+buildOn: Need to ask
+trucks: Cars mainly
+cost: Not published.
+why: >-
+  They only hand out the keys to companies they've approved as partners, not to shops. We'd be
+  asking permission to build on software we're paying for, with no way to check first. Cars
+  only. If the shortlist ever runs dry, reopen it.
+order: 64

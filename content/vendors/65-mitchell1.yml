@@ -1,0 +1,11 @@
+name: Mitchell 1 Manager SE
+what: Long-established shop software. Runs on a Windows PC in the shop.
+verdict: Ruled out
+buildOn: "No"
+trucks: Cars mainly
+cost: n/a
+why: >-
+  It's a program installed on a computer in the shop, not a web system, and there's no general
+  way for outside software to reach the data. A handful of named partners have connections;
+  everyone else is out. We'd be rebuilding the FullBay problem on older technology.
+order: 65

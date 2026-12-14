@@ -40,3 +40,22 @@ export function actionItems(): ActionItem[] {
     (a, b) => (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title),
   );
 }
+
+export interface Vendor {
+  name: string;
+  what?: string;
+  verdict?: string;
+  buildOn?: string;
+  trucks?: string;
+  cost?: string;
+  ask?: string;
+  why?: string;
+  order?: number;
+  slug: string;
+}
+
+export function vendors(): Vendor[] {
+  return loadYamlCollection<Vendor>('content/vendors').sort(
+    (a, b) => (a.order ?? 100) - (b.order ?? 100) || a.name.localeCompare(b.name),
+  );
+}

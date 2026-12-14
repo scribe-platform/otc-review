@@ -1,0 +1,13 @@
+name: 'NAPA TRACS, Protractor, R.O. Writer, Omnique, Shop Boss, Identifix'
+what: Six more car-shop systems, checked together.
+verdict: Ruled out
+buildOn: "No"
+trucks: Cars mainly
+cost: n/a
+why: >-
+  None of them publish anything about letting outside software connect. Other companies do
+  connect to some of them, so private arrangements clearly exist - but a private arrangement
+  we'd have to negotiate is exactly the FullBay situation we're trying to leave. Listed here
+  so nobody has to check them twice. If someone tells you one of these is worth a look, say
+  so below and we'll reopen it.
+order: 66

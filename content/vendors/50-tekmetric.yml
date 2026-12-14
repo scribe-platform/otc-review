@@ -1,0 +1,18 @@
+name: Tekmetric
+what: Cloud shop software. Big name in car and tire shops.
+verdict: One question first
+buildOn: Need to ask
+trucks: Cars mainly
+cost: Not published. Have to ask.
+ask: >-
+  Can an outside program create a repair order? Not update one, not read one - create one. Get
+  it in writing before we book anything.
+why: >-
+  Two problems. First, they won't show anyone their instructions without an application and a
+  two-to-three week wait, and they can turn us down - so we can't check the one thing that
+  matters before committing. Second, from what is visible, outside programs can create
+  customers, vehicles and appointments, and can change a repair order that already exists -
+  but creating one isn't on the list. If MyOTC can't open a repair order, the whole plan
+  falls apart. Also no trailer or equipment work; they say themselves they're for car and
+  tire shops.
+order: 50

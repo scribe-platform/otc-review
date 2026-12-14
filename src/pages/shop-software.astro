@@ -1,0 +1,311 @@
+---
+import { loadScribeSchema } from '../lib/scribe';
+import { vendors } from '../lib/content';
+import '../styles/punch.css';
+import '../styles/vendors.css';
+
+const schema = loadScribeSchema();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const COLLECTION = 'vendor_ideas';
+
+// Same rule as the punch list: PUBLIC_SCRIBE_API_URL is an organisation
+// variable with no production default, so a Site can never post to a guessed
+// endpoint. Dev falls back to the development admin on 3060.
+function scribeApiBase(): string {
+  const configured = import.meta.env.PUBLIC_SCRIBE_API_URL?.trim();
+  if (configured) return configured;
+  if (import.meta.env.PROD) {
+    throw new Error(
+      'PUBLIC_SCRIBE_API_URL is unset. Set it as an organisation variable on the GitHub org that owns ' +
+        'this repo — it has no default in a production build, so this Site posts nowhere by accident.',
+    );
+  }
+  return 'http://localhost:3060';
+}
+const ENDPOINT = `${scribeApiBase()}/api/submissions`;
+
+const all = vendors();
+const groups = [
+  {
+    key: 'go',
+    title: 'Worth a demo',
+    sub: 'Checked all the way through. Book it.',
+    match: 'Worth a demo',
+  },
+  {
+    key: 'ask',
+    title: 'One question first',
+    sub: 'Could be good. One answer decides it, and the question is written out for you.',
+    match: 'One question first',
+  },
+  {
+    key: 'out',
+    title: "Doesn't make the cut",
+    sub: 'Already looked at. Here so nobody checks them twice.',
+    match: 'Ruled out',
+  },
+].map((g) => ({ ...g, rows: all.filter((v) => v.verdict === g.match) }));
+
+// Map a cell's wording onto the go/later/cut colour it should wear.
+function tone(value?: string): string {
+  if (!value) return '';
+  if (value === 'Yes' || value === 'Built for trucks') return 'f-yes';
+  if (value === 'No' || value === 'Not a shop system' || value === 'Cars mainly') return 'f-no';
+  return 'f-ask';
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Shop Software — OTC Fleet Services</title>
+{schema.umamiWebsiteId && schema.umamiScriptUrl && (
+  <script defer src={schema.umamiScriptUrl} data-website-id={schema.umamiWebsiteId}></script>
+)}
+</head>
+<body>
+
+<header class="sheet">
+  <div class="mast">
+    <h1>Shop&nbsp;Software</h1>
+    <span class="mast-meta"><b>OTC Fleet Services</b></span>
+  </div>
+  <p class="hint">
+    <a class="backlink" href={`${base}/`}>&larr; All items for review</a> &middot;
+    What we&rsquo;ve looked at, and what to book
+  </p>
+</header>
+
+<div class="lede">
+  <p>
+    The plan is to keep one screen &mdash; <b>MyOTC</b> &mdash; as the only thing your people
+    and your customers ever see, and to buy the engine that runs underneath it. That only
+    works if the software underneath will let our screen drive it.
+  </p>
+  <p>
+    So there&rsquo;s really only one question, and every vendor on this page is sorted by their
+    answer to it. You&rsquo;ll hear salespeople call it an <i>open API</i>. Here&rsquo;s what
+    it actually means:
+  </p>
+
+  <div class="testbox">
+    <div class="tl">The question that decides it</div>
+    <p class="tq">&ldquo;Can our own system write into yours &mdash; or only read from it?&rdquo;</p>
+    <p>
+      Reading is easy and everybody says yes to it. <b>Writing</b> is the part that matters:
+      MyOTC has to be able to open a repair order, price the lines, and send the invoice, all
+      without anyone logging into the vendor&rsquo;s own screens. If they can only let us read,
+      we&rsquo;ve bought FullBay again with extra steps.
+    </p>
+  </div>
+
+  <p style="margin-top:14px">
+    The other thing we watch is whether they can actually handle <b>trucks, trailers and
+    equipment</b> &mdash; not just cars. Most of the ones that pass the first test are built
+    for car shops. That&rsquo;s the real trade-off, and it&rsquo;s worth talking through before
+    anyone signs anything.
+  </p>
+</div>
+
+{groups.map((g) => (
+  <section class={`vgroup v-${g.key}`}>
+    <div class="vhead">
+      <span class="vdot" aria-hidden="true"></span>
+      <h2>{g.title}</h2>
+      <span class="vcount">{g.rows.length}</span>
+    </div>
+    <p class="vsub">{g.sub}</p>
+    <ul class="vrows">
+      {g.rows.map((v) => (
+        <li class="vrow">
+          <div class="vtop">
+            <div class="vname">{v.name}</div>
+            {v.cost && <div class="vcost">{v.cost}</div>}
+          </div>
+          {v.what && <div class="vwhat">{v.what}</div>}
+          {g.key !== 'out' && (
+            <div class="vfacts">
+              {v.buildOn && (
+                <span class="vfact">
+                  <i>Can we build on it?</i><b class={tone(v.buildOn)}>{v.buildOn}</b>
+                </span>
+              )}
+              {v.trucks && (
+                <span class="vfact">
+                  <i>Trucks &amp; trailers</i><b class={tone(v.trucks)}>{v.trucks}</b>
+                </span>
+              )}
+            </div>
+          )}
+          {v.ask && (
+            <div class="vask">
+              <i>Ask them this</i>
+              <span>{v.ask}</span>
+            </div>
+          )}
+          {v.why && <div class="vwhy">{v.why}</div>}
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<div class="add">
+  <h2>Heard of one that&rsquo;s not here?</h2>
+  <p>
+    Somebody at a trade show, another shop owner, an ad &mdash; wherever it came from, put it
+    here and we&rsquo;ll run it through the same test before you spend an hour on a sales call.
+    A name on its own is plenty.
+  </p>
+
+  <form id="addForm" data-site={schema.site} data-collection={COLLECTION} data-endpoint={ENDPOINT} data-scribe-retry>
+    <div class="add-fields">
+      <label>Name of the software
+        <input name="vendor" type="text" required autocomplete="off" />
+      </label>
+      <label>Website, or where you saw it <span style="text-transform:none;letter-spacing:0">(optional)</span>
+        <input name="link" type="text" autocomplete="off" />
+      </label>
+      <label>Why it&rsquo;s worth a look <span style="text-transform:none;letter-spacing:0">(optional)</span>
+        <textarea name="why"></textarea>
+      </label>
+      <div class="add-row">
+        <label>Your name
+          <input name="who" type="text" required autocomplete="name" />
+        </label>
+        <label>Email <span style="text-transform:none;letter-spacing:0">(optional)</span>
+          <input name="email" type="email" autocomplete="email" />
+        </label>
+      </div>
+    </div>
+
+    <div class="cf-turnstile" data-sitekey={schema.turnstileSiteKey}></div>
+
+    <div class="add-actions">
+      <button class="act" type="submit" id="btnAdd">Send it over</button>
+    </div>
+
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<footer class="colophon">
+  Everything above came from each vendor&rsquo;s own public pages, read on 14 December 2026.
+  Nothing here is from a sales call yet &mdash; that&rsquo;s what the demos are for. Where a
+  vendor wouldn&rsquo;t show us something without an application, it says so.
+</footer>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script is:inline>
+/* ============================================================
+   SEND (Scribe submission + retry queue)
+   Same shape as the punch list's sender: a failed POST is kept
+   in localStorage and retried on the next page load, so a
+   dropped connection never silently loses what they typed.
+   ============================================================ */
+(function () {
+  const form = document.getElementById("addForm");
+  if (!form) return;
+  const statusEl = form.querySelector(".form-status");
+  const btn = document.getElementById("btnAdd");
+  const say = (m, kind) => {
+    if (!statusEl) return;
+    statusEl.textContent = m;
+    statusEl.className = "form-status" + (kind ? " " + kind : "");
+  };
+
+  const { site, collection, endpoint } = form.dataset;
+  const storageKey = "scribe_pending_submission_" + site + "_" + collection;
+
+  const UNREACHABLE = "We couldn’t send that yet — it’s saved and will retry.";
+  const GENERIC = "We couldn’t send that. Please try again, or just text it to Dave.";
+
+  const readPending = () => { try { return JSON.parse(localStorage.getItem(storageKey)) ?? null; } catch { return null; } };
+  const savePending = (p) => { try { localStorage.setItem(storageKey, JSON.stringify(p)); } catch {} };
+  const clearPending = () => { try { localStorage.removeItem(storageKey); } catch {} };
+
+  function collect() {
+    const payload = {
+      vendor: form.elements.vendor.value.trim(),
+      link: form.elements.link.value.trim(),
+      why: form.elements.why.value.trim(),
+      who: form.elements.who.value.trim(),
+      email: form.elements.email.value.trim(),
+    };
+    const t = form.querySelector('[name="cf-turnstile-response"]');
+    if (t) payload["cf-turnstile-response"] = t.value;
+    return payload;
+  }
+
+  async function send(payload) {
+    const url = endpoint + "?site=" + encodeURIComponent(site) +
+      "&collection=" + encodeURIComponent(collection);
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) return;
+    const body = await res.json().catch(() => ({}));
+    const error = new Error((body.error ?? "").trim() || GENERIC);
+    error.answered = true;
+    error.retryable = res.status >= 500;
+    throw error;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.elements.vendor.value.trim()) {
+      say("Put the name of the software in first.", "err");
+      form.elements.vendor.focus();
+      return;
+    }
+    if (!form.elements.who.value.trim()) {
+      say("Add your name so we know who to come back to.", "err");
+      form.elements.who.focus();
+      return;
+    }
+    const payload = collect();
+    btn.disabled = true;
+    say("Sending…");
+    try {
+      await send(payload);
+      clearPending();
+      form.reset();
+      say("Got it — we’ll check it out and add it to the list.", "ok");
+    } catch (err) {
+      if (err.answered) {
+        if (err.retryable) savePending(payload);
+        say(err.message, "err");
+      } else {
+        savePending(payload);
+        say(UNREACHABLE, "err");
+      }
+    } finally {
+      btn.disabled = false;
+      if (window.turnstile) { try { window.turnstile.reset(); } catch {} }
+    }
+  });
+
+  (async function retryPending() {
+    const pending = readPending();
+    if (!pending) return;
+    try {
+      await send(pending);
+      clearPending();
+      say("The one you sent last time went through.", "ok");
+    } catch (err) {
+      if (err.answered && !err.retryable) {
+        clearPending();
+        say(err.message, "err");
+      }
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* ============================================================
+   Shop Software — the vendor tracker.
+   Builds on punch.css: same paper, same ink, same go/later/cut
+   colours, so the three verdicts read the same way the punch
+   list's three marks do.
+   ============================================================ */
+
+.lede{
+  padding:var(--pad);
+  border-bottom:1px solid var(--hair);
+  background:var(--paper-2);
+}
+.lede p{margin:0 0 10px;font-size:15px;max-width:62ch;line-height:1.55}
+.lede p:last-child{margin-bottom:0}
+.lede b{font-weight:700}
+
+.testbox{
+  margin:14px 0 0;
+  border:2px solid var(--ink);
+  background:var(--paper);
+  padding:13px 15px;
+  max-width:62ch;
+}
+.testbox .tl{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;
+}
+.testbox .tq{
+  font-family:var(--display);font-size:clamp(16px,2.4vw,20px);
+  line-height:1.3;margin:0 0 7px;
+}
+.testbox p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.5}
+
+/* ---------------- verdict groups ---------------- */
+
+.vgroup{border-bottom:1px solid var(--hair)}
+.vgroup:last-of-type{border-bottom:none}
+
+.vhead{
+  display:flex;align-items:center;gap:11px;
+  padding:16px var(--pad) 0;
+}
+.vdot{
+  width:13px;height:13px;flex:0 0 auto;
+  border:2px solid var(--ink);
+}
+.v-go   .vdot{background:var(--go)}
+.v-ask  .vdot{background:var(--later)}
+.v-out  .vdot{background:var(--cut)}
+
+.vhead h2{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;font-size:clamp(14px,2.1vw,18px);
+  margin:0;flex:1 1 auto;
+}
+.vcount{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--ink-3);flex:0 0 auto;
+}
+.vsub{
+  margin:3px 0 0;padding:0 var(--pad);
+  font-size:13.5px;color:var(--ink-2);max-width:60ch;
+}
+
+ul.vrows{list-style:none;margin:12px 0 20px;padding:0 var(--pad)}
+
+li.vrow{
+  border:1px solid var(--hair);
+  border-left:5px solid var(--hair);
+  background:#fbf9f4;
+  padding:13px 15px;
+  margin-bottom:10px;
+}
+li.vrow:last-child{margin-bottom:0}
+.v-go  li.vrow{border-left-color:var(--go)}
+.v-ask li.vrow{border-left-color:var(--later)}
+.v-out li.vrow{
+  border-left-color:var(--cut);
+  background:transparent;
+  padding:11px 15px;
+}
+
+.vtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vname{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(15px,2.2vw,19px);line-height:1.2;
+  flex:1 1 auto;
+}
+.vcost{
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
+  text-align:right;flex:0 1 auto;line-height:1.5;
+}
+.vwhat{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+
+/* the two facts, as stamped chips */
+.vfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.vfact{
+  display:inline-flex;align-items:baseline;gap:6px;
+  border:1px solid var(--hair);background:var(--paper);
+  padding:4px 9px;
+}
+.vfact i{
+  font-style:normal;font-family:var(--mono);
+  font-size:9px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.vfact b{font-size:12.5px;font-weight:700}
+.vfact b.f-yes{color:var(--go)}
+.vfact b.f-ask{color:var(--later)}
+.vfact b.f-no {color:var(--cut)}
+
+.vask{
+  margin-top:11px;padding:10px 12px;
+  background:var(--later-soft);
+  border:1px solid #e0c48a;
+}
+.vask i{
+  display:block;font-style:normal;font-family:var(--mono);
+  font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:#7a5406;margin-bottom:4px;
+}
+.vask span{font-size:13.5px;line-height:1.5}
+
+.vwhy{
+  margin-top:10px;font-size:13.5px;color:var(--ink-2);
+  line-height:1.55;max-width:70ch;
+}
+.v-out .vwhy{margin-top:7px;font-size:13px}
+
+/* ---------------- the "heard of one?" form ---------------- */
+
+.add{
+  border-top:4px solid var(--ink);
+  background:var(--paper-2);
+  padding:var(--pad);
+}
+.add h2{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;font-size:clamp(15px,2.3vw,19px);margin:0 0 8px;
+}
+.add p{font-size:14px;color:var(--ink-2);max-width:60ch;margin:0 0 14px;line-height:1.55}
+
+.add-fields{display:grid;gap:12px;max-width:560px}
+.add-fields label{
+  display:block;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+}
+.add-fields input,
+.add-fields textarea{
+  display:block;width:100%;margin-top:5px;
+  font-family:var(--body);font-size:16px;color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--ink);padding:9px 10px;
+  border-radius:0;-webkit-appearance:none;
+}
+.add-fields textarea{min-height:78px;resize:vertical;line-height:1.45}
+.add-fields input:focus,
+.add-fields textarea:focus{outline:2px solid var(--go);outline-offset:1px}
+.add-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.add-row{grid-template-columns:1fr}}
+
+.add .cf-turnstile{margin:14px 0 0}
+.add-actions{margin-top:14px}

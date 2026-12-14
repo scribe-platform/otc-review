@@ -1,0 +1,12 @@
+name: Decisiv
+what: The service network the truck manufacturers and big dealers run on.
+verdict: Ruled out
+buildOn: "Yes"
+trucks: Built for trucks
+cost: Enterprise. Not published.
+why: >-
+  Real software, genuinely open to outside programs, right industry. Built and priced for
+  manufacturer and dealer networks - Paccar, Isuzu, Hino - not for an independent with a few
+  shops. Almost certainly far more than OTC needs or wants to pay. Worth one call only if
+  everything else falls through.
+order: 62

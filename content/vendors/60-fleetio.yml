@@ -1,0 +1,11 @@
+name: Fleetio
+what: Fleet maintenance software - for running your own trucks.
+verdict: Ruled out
+buildOn: "Yes"
+trucks: Not a shop system
+cost: Charged per vehicle.
+why: >-
+  Wrong shape, not a bad product. It's for a company looking after its own trucks, so there's
+  no way to bill a customer and no way for a customer to approve an estimate. Charged per
+  vehicle, which is also the wrong way around for us.
+order: 60
