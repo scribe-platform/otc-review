@@ -295,32 +295,85 @@ collections:
     description: Shop software Dan or Cam heard about that isn't on the list yet.
     path: content/vendor-ideas
     format: yaml
-    form: true
     fields:
       - name: vendor
         type: string
         label: Name of the software
         required: true
+        hidden: false
+        readonly: false
+        isBody: false
       - name: link
         type: string
         label: Website, or where you saw it
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: why
         type: text
         label: Why it's worth a look
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: who
         type: string
         label: Who's asking
         required: true
+        hidden: false
+        readonly: false
+        isBody: false
       - name: email
         type: string
         label: Email
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
+    form: true
+    workflow:
+      states:
+        - name: new
+          label: Needs a look
+          kind: needs-you
+          hidden: false
+        - name: looking
+          label: Checking it out
+          kind: waiting
+          hidden: false
+        - name: done
+          label: Sorted
+          kind: closed
+          hidden: false
+  - name: vendor_notes
+    label: Notes on Software
+    description: Notes Dan or Cam left on a vendor row - what they know, what they
+      want asked.
+    path: content/vendor-notes
+    format: yaml
+    form: true
+    fields:
+      - name: who
+        type: string
+        label: Who wrote them
+        required: true
+      - name: email
+        type: string
+        label: Email
+      - name: noteCount
+        type: number
+        label: How many notes
+      - name: notes
+        type: text
+        label: The notes
     workflow:
       states:
         - name: new
           label: Needs a look
           kind: needs-you
         - name: looking
-          label: Checking it out
+          label: Working on it
           kind: waiting
         - name: done
           label: Sorted
