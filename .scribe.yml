@@ -212,13 +212,24 @@ collections:
         type: string
         label: Vendor
         required: true
+        hidden: false
+        readonly: false
+        isBody: false
       - name: what
         type: string
         label: What it is (one line)
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: verdict
         type: select
         label: Where it stands
+        required: false
         default: One question first
+        hidden: false
+        readonly: false
+        isBody: false
         options:
           - Worth a demo
           - One question first
@@ -226,7 +237,11 @@ collections:
       - name: buildOn
         type: select
         label: Can we build MyOTC on it?
+        required: false
         default: Need to ask
+        hidden: false
+        readonly: false
+        isBody: false
         options:
           - "Yes"
           - Need to ask
@@ -234,7 +249,11 @@ collections:
       - name: trucks
         type: select
         label: Trucks and trailers
+        required: false
         default: Need to ask
+        hidden: false
+        readonly: false
+        isBody: false
         options:
           - Built for trucks
           - Paid add-on
@@ -244,13 +263,65 @@ collections:
       - name: cost
         type: string
         label: What it costs
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: ask
         type: text
         label: Ask them this
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: why
         type: text
         label: Why it stands there
+        required: false
+        hidden: false
+        readonly: false
+        isBody: false
       - name: order
         type: number
         label: Sort order
+        required: false
         default: 100
+        hidden: false
+        readonly: false
+        isBody: false
+    form: false
+  - name: vendor_ideas
+    label: Software to Look At
+    description: Shop software Dan or Cam heard about that isn't on the list yet.
+    path: content/vendor-ideas
+    format: yaml
+    form: true
+    fields:
+      - name: vendor
+        type: string
+        label: Name of the software
+        required: true
+      - name: link
+        type: string
+        label: Website, or where you saw it
+      - name: why
+        type: text
+        label: Why it's worth a look
+      - name: who
+        type: string
+        label: Who's asking
+        required: true
+      - name: email
+        type: string
+        label: Email
+    workflow:
+      states:
+        - name: new
+          label: Needs a look
+          kind: needs-you
+        - name: looking
+          label: Checking it out
+          kind: waiting
+        - name: done
+          label: Sorted
+          kind: closed
