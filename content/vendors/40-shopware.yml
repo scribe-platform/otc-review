@@ -3,7 +3,7 @@ what: Cloud shop software for independent auto repair shops.
 verdict: One question first
 buildOn: Need to ask
 trucks: Cars mainly
-cost: Not published. Have to ask.
+cost: 'Ask them'
 ask: >-
   Can an outside program create and change repair orders, or only read them? And can OTC be
   approved to connect to our own account?

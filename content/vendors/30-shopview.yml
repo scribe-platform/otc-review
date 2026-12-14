@@ -3,13 +3,13 @@ what: Shop software built from the ground up for heavy truck and trailer work.
 verdict: One question first
 buildOn: Need to ask
 trucks: Built for trucks
-cost: Not published. Have to ask.
+cost: 'Ask them'
 ask: >-
   Send me your developer instructions. Can an outside program create a repair order, or only
   read what's already there?
 why: >-
-  On the work OTC actually does - trucks and trailers, not just cars - this is probably the
-  best fit on this whole page after FullBay itself. They say they have a way for outside
+  On the work OTC actually does - trucks and trailers, not just cars - this is the best fit on
+  this page. They say they have a way for outside
   software to connect, but they don't publish anything about it, so we can't check. One email
   settles it. If the answer is yes, this jumps straight to the top of the demo list.
 order: 30

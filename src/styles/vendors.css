@@ -1,163 +1,215 @@
 /* ============================================================
    Shop Software — the vendor tracker.
-   Builds on punch.css: same paper, same ink, same go/later/cut
-   colours, so the three verdicts read the same way the punch
-   list's three marks do.
+   Whole list on one screen; a row opens for the detail and a
+   note. Builds on punch.css — same paper, same ink, same
+   go/later/cut colours as the punch list's three marks.
    ============================================================ */
 
-.lede{
-  padding:var(--pad);
-  border-bottom:1px solid var(--hair);
+/* ---------------- the one-line key ---------------- */
+
+.key{
+  padding:9px var(--pad) 10px;
   background:var(--paper-2);
+  border-bottom:1px solid var(--hair);
 }
-.lede p{margin:0 0 10px;font-size:15px;max-width:62ch;line-height:1.55}
-.lede p:last-child{margin-bottom:0}
-.lede b{font-weight:700}
+.key .q{
+  font-family:var(--display);
+  font-size:clamp(13.5px,1.9vw,16px);
+  line-height:1.3;margin:0;
+}
+.key .q b{color:var(--cut)}
+.key .how{
+  margin:4px 0 0;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);line-height:1.5;
+}
 
-.testbox{
-  margin:14px 0 0;
-  border:2px solid var(--ink);
-  background:var(--paper);
-  padding:13px 15px;
-  max-width:62ch;
-}
-.testbox .tl{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;
-}
-.testbox .tq{
-  font-family:var(--display);font-size:clamp(16px,2.4vw,20px);
-  line-height:1.3;margin:0 0 7px;
-}
-.testbox p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.5}
+/* ---------------- group rule ---------------- */
 
-/* ---------------- verdict groups ---------------- */
+/* punch.css puts 34px above every <section>; these groups are a list, not
+   chapters, so they sit tight against each other. */
+section.g-go,section.g-ask,section.g-out{margin:0}
 
-.vgroup{border-bottom:1px solid var(--hair)}
-.vgroup:last-of-type{border-bottom:none}
-
-.vhead{
-  display:flex;align-items:center;gap:11px;
-  padding:16px var(--pad) 0;
+.grule{
+  display:flex;align-items:center;gap:9px;
+  padding:11px var(--pad) 5px;
 }
-.vdot{
-  width:13px;height:13px;flex:0 0 auto;
-  border:2px solid var(--ink);
-}
-.v-go   .vdot{background:var(--go)}
-.v-ask  .vdot{background:var(--later)}
-.v-out  .vdot{background:var(--cut)}
-
-.vhead h2{
+.grule .gdot{width:10px;height:10px;flex:0 0 auto;border:2px solid var(--ink)}
+.g-go  .gdot{background:var(--go)}
+.g-ask .gdot{background:var(--later)}
+.g-out .gdot{background:var(--cut)}
+.grule h2{
   font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:.03em;font-size:clamp(14px,2.1vw,18px);
-  margin:0;flex:1 1 auto;
+  letter-spacing:.05em;font-size:11.5px;margin:0;flex:0 0 auto;
 }
-.vcount{
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;
-  color:var(--ink-3);flex:0 0 auto;
-}
-.vsub{
-  margin:3px 0 0;padding:0 var(--pad);
-  font-size:13.5px;color:var(--ink-2);max-width:60ch;
+.grule .gline{flex:1 1 auto;height:1px;background:var(--hair)}
+.grule .gn{
+  font-family:var(--mono);font-size:9.5px;color:var(--ink-3);flex:0 0 auto;
 }
 
-ul.vrows{list-style:none;margin:12px 0 20px;padding:0 var(--pad)}
+ul.vlist{list-style:none;margin:0;padding:0 var(--pad)}
 
-li.vrow{
-  border:1px solid var(--hair);
-  border-left:5px solid var(--hair);
-  background:#fbf9f4;
-  padding:13px 15px;
-  margin-bottom:10px;
-}
-li.vrow:last-child{margin-bottom:0}
-.v-go  li.vrow{border-left-color:var(--go)}
-.v-ask li.vrow{border-left-color:var(--later)}
-.v-out li.vrow{
-  border-left-color:var(--cut);
-  background:transparent;
-  padding:11px 15px;
-}
+/* ---------------- a row ---------------- */
 
-.vtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.vname{
+li.v{border-bottom:1px solid var(--hair)}
+li.v:last-child{border-bottom:none}
+
+li.v > details > summary{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 2px;cursor:pointer;
+  list-style:none;
+}
+li.v > details > summary::-webkit-details-marker{display:none}
+li.v > details > summary:hover{background:rgba(22,20,15,.035)}
+
+.vn{
   font-family:var(--display);font-weight:700;
-  font-size:clamp(15px,2.2vw,19px);line-height:1.2;
-  flex:1 1 auto;
+  font-size:15px;line-height:1.2;
+  flex:1 1 auto;min-width:0;
 }
-.vcost{
-  font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
-  text-align:right;flex:0 1 auto;line-height:1.5;
-}
-.vwhat{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.v-out .vn{font-size:13.5px;font-weight:400;color:var(--ink-2)}
 
-/* the two facts, as stamped chips */
-.vfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.vfact{
-  display:inline-flex;align-items:baseline;gap:6px;
+.chips{display:flex;gap:6px;flex:0 0 auto}
+.chip{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;
   border:1px solid var(--hair);background:var(--paper);
-  padding:4px 9px;
+  padding:2px 7px;white-space:nowrap;
+  width:120px;                 /* fixed, so the facts line up as columns */
+  overflow:hidden;text-overflow:ellipsis;
 }
-.vfact i{
-  font-style:normal;font-family:var(--mono);
-  font-size:9px;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--ink-3);
-}
-.vfact b{font-size:12.5px;font-weight:700}
-.vfact b.f-yes{color:var(--go)}
-.vfact b.f-ask{color:var(--later)}
-.vfact b.f-no {color:var(--cut)}
+.chip i{font-style:normal;color:var(--ink-3)}
+.chip b{font-weight:700}
+.chip b.f-yes{color:var(--go)}
+.chip b.f-ask{color:var(--later)}
+.chip b.f-no {color:var(--cut)}
 
-.vask{
-  margin-top:11px;padding:10px 12px;
-  background:var(--later-soft);
-  border:1px solid #e0c48a;
+.vc{
+  font-family:var(--mono);font-size:9.5px;color:var(--ink-3);
+  flex:0 0 auto;width:148px;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.vask i{
+.vx{
+  flex:0 0 auto;width:13px;text-align:center;
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);
+  transition:transform .12s ease;
+}
+li.v > details[open] > summary .vx{transform:rotate(90deg)}
+li.v > details[open] > summary{background:rgba(22,20,15,.045)}
+
+.vhasnote .vn::after{
+  content:"\25CF";color:var(--later);font-size:9px;
+  margin-left:7px;vertical-align:middle;
+}
+
+/* compact rows for the ruled-out group */
+.v-out li.v > details > summary{padding:6px 2px}
+
+/* ---------------- the opened panel ---------------- */
+
+.vd{
+  padding:3px 2px 15px;
+  display:grid;gap:10px;
+  max-width:78ch;
+}
+.vd .vwhat{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.vd .vwhy{font-size:13.5px;color:var(--ink);line-height:1.55}
+
+.vd .vask{
+  background:var(--later-soft);border:1px solid #e0c48a;
+  padding:9px 11px;
+}
+.vd .vask i{
   display:block;font-style:normal;font-family:var(--mono);
   font-size:9px;letter-spacing:.14em;text-transform:uppercase;
-  color:#7a5406;margin-bottom:4px;
+  color:#7a5406;margin-bottom:3px;
 }
-.vask span{font-size:13.5px;line-height:1.5}
+.vd .vask span{font-size:13.5px;line-height:1.5}
 
-.vwhy{
-  margin-top:10px;font-size:13.5px;color:var(--ink-2);
-  line-height:1.55;max-width:70ch;
+.vnote label{
+  display:block;font-family:var(--mono);font-size:9px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:4px;
 }
-.v-out .vwhy{margin-top:7px;font-size:13px}
+.vnote textarea{
+  display:block;width:100%;
+  font-family:var(--body);font-size:16px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--ink);
+  padding:8px 10px;min-height:62px;resize:vertical;line-height:1.45;
+  border-radius:0;-webkit-appearance:none;
+}
+.vnote textarea:focus{outline:2px solid var(--go);outline-offset:1px}
 
-/* ---------------- the "heard of one?" form ---------------- */
+/* ---------------- sticky "you have notes" bar ---------------- */
+
+.notebar{
+  position:sticky;bottom:0;z-index:50;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--ink);color:var(--paper);
+  padding:9px var(--pad);
+  padding-bottom:calc(9px + env(safe-area-inset-bottom));
+  border-top:3px solid var(--later);
+}
+.notebar[hidden]{display:none}
+.notebar .nb{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:#ded6c6;flex:1 1 auto;
+}
+.notebar .nb b{color:#e8b765}
+.notebar button{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  letter-spacing:.04em;font-size:12px;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--paper);padding:6px 13px;cursor:pointer;
+}
+.notebar button.ghost{background:transparent;color:#ded6c6;border-color:#5a5347}
+.notebar button[disabled]{opacity:.5;cursor:default}
+.notebar .form-status{margin:0;flex:1 1 100%}
+.notebar .form-status.ok{color:#8fd0a0}
+.notebar .form-status.err{color:#e8a08c}
+
+/* ---------------- the add-a-vendor block ---------------- */
 
 .add{
   border-top:4px solid var(--ink);
   background:var(--paper-2);
   padding:var(--pad);
+  margin-top:22px;
 }
 .add h2{
   font-family:var(--display);font-weight:700;text-transform:uppercase;
-  letter-spacing:.03em;font-size:clamp(15px,2.3vw,19px);margin:0 0 8px;
+  letter-spacing:.03em;font-size:clamp(15px,2.3vw,19px);margin:0 0 7px;
 }
-.add p{font-size:14px;color:var(--ink-2);max-width:60ch;margin:0 0 14px;line-height:1.55}
+.add p{font-size:14px;color:var(--ink-2);max-width:58ch;margin:0 0 14px;line-height:1.55}
 
-.add-fields{display:grid;gap:12px;max-width:560px}
+.add-fields{display:grid;gap:11px;max-width:560px}
 .add-fields label{
   display:block;font-family:var(--mono);font-size:9.5px;
   letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
 }
+.add-fields .opt{text-transform:none;letter-spacing:0}
 .add-fields input,
 .add-fields textarea{
   display:block;width:100%;margin-top:5px;
   font-family:var(--body);font-size:16px;color:var(--ink);
-  background:var(--paper);
-  border:1px solid var(--ink);padding:9px 10px;
+  background:var(--paper);border:1px solid var(--ink);padding:9px 10px;
   border-radius:0;-webkit-appearance:none;
 }
-.add-fields textarea{min-height:78px;resize:vertical;line-height:1.45}
+.add-fields textarea{min-height:70px;resize:vertical;line-height:1.45}
 .add-fields input:focus,
 .add-fields textarea:focus{outline:2px solid var(--go);outline-offset:1px}
-.add-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.add-row{grid-template-columns:1fr}}
+.add-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 
-.add .cf-turnstile{margin:14px 0 0}
-.add-actions{margin-top:14px}
+.add .cf-turnstile{margin:13px 0 0}
+.add-actions{margin-top:13px}
+
+/* ---------------- narrow screens ---------------- */
+
+@media (max-width:720px){
+  .vc{display:none}
+  .chips{flex-wrap:wrap;justify-content:flex-end;max-width:52%}
+}
+@media (max-width:460px){
+  .chips{display:none}
+  li.v > details > summary{padding:11px 2px}
+  .add-row{grid-template-columns:1fr}
+}

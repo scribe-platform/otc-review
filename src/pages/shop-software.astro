@@ -6,7 +6,8 @@ import '../styles/vendors.css';
 
 const schema = loadScribeSchema();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const COLLECTION = 'vendor_ideas';
+const NOTES = 'vendor_notes';
+const IDEAS = 'vendor_ideas';
 
 // Same rule as the punch list: PUBLIC_SCRIBE_API_URL is an organisation
 // variable with no production default, so a Site can never post to a guessed
@@ -26,27 +27,21 @@ const ENDPOINT = `${scribeApiBase()}/api/submissions`;
 
 const all = vendors();
 const groups = [
-  {
-    key: 'go',
-    title: 'Worth a demo',
-    sub: 'Checked all the way through. Book it.',
-    match: 'Worth a demo',
-  },
-  {
-    key: 'ask',
-    title: 'One question first',
-    sub: 'Could be good. One answer decides it, and the question is written out for you.',
-    match: 'One question first',
-  },
-  {
-    key: 'out',
-    title: "Doesn't make the cut",
-    sub: 'Already looked at. Here so nobody checks them twice.',
-    match: 'Ruled out',
-  },
+  { key: 'go', title: 'Worth a demo', match: 'Worth a demo' },
+  { key: 'ask', title: 'One question first', match: 'One question first' },
+  { key: 'out', title: "Doesn't make the cut", match: 'Ruled out' },
 ].map((g) => ({ ...g, rows: all.filter((v) => v.verdict === g.match) }));
 
-// Map a cell's wording onto the go/later/cut colour it should wear.
+// Short forms, so a row stays on one line.
+const SHORT: Record<string, string> = {
+  'Need to ask': 'Ask them',
+  'Built for trucks': 'Trucks',
+  'Paid add-on': 'Add-on',
+  'Cars mainly': 'Cars only',
+  'Not a shop system': 'n/a',
+};
+const short = (v?: string) => (v ? (SHORT[v] ?? v) : '');
+
 function tone(value?: string): string {
   if (!value) return '';
   if (value === 'Yes' || value === 'Built for trucks') return 'f-yes';
@@ -75,78 +70,63 @@ function tone(value?: string): string {
   </div>
   <p class="hint">
     <a class="backlink" href={`${base}/`}>&larr; All items for review</a> &middot;
-    What we&rsquo;ve looked at, and what to book
+    {all.length} looked at &middot; {groups[0].rows.length} ready to book
   </p>
 </header>
 
-<div class="lede">
-  <p>
-    The plan is to keep one screen &mdash; <b>MyOTC</b> &mdash; as the only thing your people
-    and your customers ever see, and to buy the engine that runs underneath it. That only
-    works if the software underneath will let our screen drive it.
+<div class="key">
+  <p class="q">
+    One question decides every one of these: <b>can our system write into theirs, or only read
+    from it?</b>
   </p>
-  <p>
-    So there&rsquo;s really only one question, and every vendor on this page is sorted by their
-    answer to it. You&rsquo;ll hear salespeople call it an <i>open API</i>. Here&rsquo;s what
-    it actually means:
-  </p>
-
-  <div class="testbox">
-    <div class="tl">The question that decides it</div>
-    <p class="tq">&ldquo;Can our own system write into yours &mdash; or only read from it?&rdquo;</p>
-    <p>
-      Reading is easy and everybody says yes to it. <b>Writing</b> is the part that matters:
-      MyOTC has to be able to open a repair order, price the lines, and send the invoice, all
-      without anyone logging into the vendor&rsquo;s own screens. If they can only let us read,
-      we&rsquo;ve bought FullBay again with extra steps.
-    </p>
-  </div>
-
-  <p style="margin-top:14px">
-    The other thing we watch is whether they can actually handle <b>trucks, trailers and
-    equipment</b> &mdash; not just cars. Most of the ones that pass the first test are built
-    for car shops. That&rsquo;s the real trade-off, and it&rsquo;s worth talking through before
-    anyone signs anything.
+  <p class="how">
+    Tap any row for the detail, the price, and the question to ask them &middot;
+    Leave a note on any row and send them all at the bottom
   </p>
 </div>
 
 {groups.map((g) => (
-  <section class={`vgroup v-${g.key}`}>
-    <div class="vhead">
-      <span class="vdot" aria-hidden="true"></span>
+  <section class={`g-${g.key} v-${g.key}`}>
+    <div class="grule">
+      <span class="gdot" aria-hidden="true"></span>
       <h2>{g.title}</h2>
-      <span class="vcount">{g.rows.length}</span>
+      <span class="gline" aria-hidden="true"></span>
+      <span class="gn">{g.rows.length}</span>
     </div>
-    <p class="vsub">{g.sub}</p>
-    <ul class="vrows">
+    <ul class="vlist">
       {g.rows.map((v) => (
-        <li class="vrow">
-          <div class="vtop">
-            <div class="vname">{v.name}</div>
-            {v.cost && <div class="vcost">{v.cost}</div>}
-          </div>
-          {v.what && <div class="vwhat">{v.what}</div>}
-          {g.key !== 'out' && (
-            <div class="vfacts">
-              {v.buildOn && (
-                <span class="vfact">
-                  <i>Can we build on it?</i><b class={tone(v.buildOn)}>{v.buildOn}</b>
+        <li class="v" data-vendor={v.name}>
+          <details>
+            <summary>
+              <span class="vn">{v.name}</span>
+              {g.key !== 'out' && (
+                <span class="chips">
+                  <span class="chip">
+                    <i>Build on</i> <b class={tone(v.buildOn)}>{short(v.buildOn)}</b>
+                  </span>
+                  <span class="chip">
+                    <i>Trucks</i> <b class={tone(v.trucks)}>{short(v.trucks)}</b>
+                  </span>
                 </span>
               )}
-              {v.trucks && (
-                <span class="vfact">
-                  <i>Trucks &amp; trailers</i><b class={tone(v.trucks)}>{v.trucks}</b>
-                </span>
+              <span class="vc">{v.cost}</span>
+              <span class="vx" aria-hidden="true">&rsaquo;</span>
+            </summary>
+            <div class="vd">
+              {v.what && <div class="vwhat">{v.what}</div>}
+              {v.ask && (
+                <div class="vask">
+                  <i>Ask them this</i>
+                  <span>{v.ask}</span>
+                </div>
               )}
+              {v.why && <div class="vwhy">{v.why}</div>}
+              <div class="vnote">
+                <label for={`note-${v.slug}`}>Anything you know about them, or want asked</label>
+                <textarea id={`note-${v.slug}`} data-note={v.name}></textarea>
+              </div>
             </div>
-          )}
-          {v.ask && (
-            <div class="vask">
-              <i>Ask them this</i>
-              <span>{v.ask}</span>
-            </div>
-          )}
-          {v.why && <div class="vwhy">{v.why}</div>}
+          </details>
         </li>
       ))}
     </ul>
@@ -157,26 +137,26 @@ function tone(value?: string): string {
   <h2>Heard of one that&rsquo;s not here?</h2>
   <p>
     Somebody at a trade show, another shop owner, an ad &mdash; wherever it came from, put it
-    here and we&rsquo;ll run it through the same test before you spend an hour on a sales call.
-    A name on its own is plenty.
+    here and we&rsquo;ll run it through the same question before you spend an hour on a sales
+    call. A name on its own is plenty.
   </p>
 
-  <form id="addForm" data-site={schema.site} data-collection={COLLECTION} data-endpoint={ENDPOINT} data-scribe-retry>
+  <form id="addForm" data-site={schema.site} data-collection={IDEAS} data-endpoint={ENDPOINT} data-scribe-retry>
     <div class="add-fields">
       <label>Name of the software
         <input name="vendor" type="text" required autocomplete="off" />
       </label>
-      <label>Website, or where you saw it <span style="text-transform:none;letter-spacing:0">(optional)</span>
+      <label>Website, or where you saw it <span class="opt">(optional)</span>
         <input name="link" type="text" autocomplete="off" />
       </label>
-      <label>Why it&rsquo;s worth a look <span style="text-transform:none;letter-spacing:0">(optional)</span>
+      <label>Why it&rsquo;s worth a look <span class="opt">(optional)</span>
         <textarea name="why"></textarea>
       </label>
       <div class="add-row">
         <label>Your name
           <input name="who" type="text" required autocomplete="name" />
         </label>
-        <label>Email <span style="text-transform:none;letter-spacing:0">(optional)</span>
+        <label>Email <span class="opt">(optional)</span>
           <input name="email" type="email" autocomplete="email" />
         </label>
       </div>
@@ -193,52 +173,42 @@ function tone(value?: string): string {
 </div>
 
 <footer class="colophon">
-  Everything above came from each vendor&rsquo;s own public pages, read on 14 December 2026.
-  Nothing here is from a sales call yet &mdash; that&rsquo;s what the demos are for. Where a
-  vendor wouldn&rsquo;t show us something without an application, it says so.
+  Everything here came from each vendor&rsquo;s own public pages, read on 14 December 2026.
+  Nothing is from a sales call yet &mdash; that&rsquo;s what the demos are for. Where a vendor
+  wouldn&rsquo;t show us something without an application, the row says so.
 </footer>
+
+<!-- Appears only once there's a note to send. -->
+<form class="notebar" id="noteBar" hidden
+      data-site={schema.site} data-collection={NOTES} data-endpoint={ENDPOINT} data-scribe-retry>
+  <span class="nb"><b id="noteCount">0</b> <span id="noteWord">notes</span> not sent yet</span>
+  <button class="ghost" type="button" id="btnClear">Clear</button>
+  <button type="submit" id="btnNotes">Send notes</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script is:inline>
 /* ============================================================
-   SEND (Scribe submission + retry queue)
-   Same shape as the punch list's sender: a failed POST is kept
-   in localStorage and retried on the next page load, so a
-   dropped connection never silently loses what they typed.
+   Shared sender — Scribe submission + retry queue.
+   A failed POST is kept in localStorage and retried on the next
+   page load, so a dropped connection never loses what they typed.
    ============================================================ */
-(function () {
-  const form = document.getElementById("addForm");
-  if (!form) return;
+function scribeSender(form, collectFn, msgs) {
   const statusEl = form.querySelector(".form-status");
-  const btn = document.getElementById("btnAdd");
+  const { site, collection, endpoint } = form.dataset;
+  const storageKey = "scribe_pending_submission_" + site + "_" + collection;
+  const GENERIC = "We couldn’t send that. Please try again, or just text it to Dave.";
+  const UNREACHABLE = "We couldn’t send that yet — it’s saved and will retry.";
+
   const say = (m, kind) => {
     if (!statusEl) return;
     statusEl.textContent = m;
     statusEl.className = "form-status" + (kind ? " " + kind : "");
   };
-
-  const { site, collection, endpoint } = form.dataset;
-  const storageKey = "scribe_pending_submission_" + site + "_" + collection;
-
-  const UNREACHABLE = "We couldn’t send that yet — it’s saved and will retry.";
-  const GENERIC = "We couldn’t send that. Please try again, or just text it to Dave.";
-
   const readPending = () => { try { return JSON.parse(localStorage.getItem(storageKey)) ?? null; } catch { return null; } };
   const savePending = (p) => { try { localStorage.setItem(storageKey, JSON.stringify(p)); } catch {} };
   const clearPending = () => { try { localStorage.removeItem(storageKey); } catch {} };
-
-  function collect() {
-    const payload = {
-      vendor: form.elements.vendor.value.trim(),
-      link: form.elements.link.value.trim(),
-      why: form.elements.why.value.trim(),
-      who: form.elements.who.value.trim(),
-      email: form.elements.email.value.trim(),
-    };
-    const t = form.querySelector('[name="cf-turnstile-response"]');
-    if (t) payload["cf-turnstile-response"] = t.value;
-    return payload;
-  }
 
   async function send(payload) {
     const url = endpoint + "?site=" + encodeURIComponent(site) +
@@ -258,24 +228,18 @@ function tone(value?: string): string {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!form.elements.vendor.value.trim()) {
-      say("Put the name of the software in first.", "err");
-      form.elements.vendor.focus();
-      return;
-    }
-    if (!form.elements.who.value.trim()) {
-      say("Add your name so we know who to come back to.", "err");
-      form.elements.who.focus();
-      return;
-    }
-    const payload = collect();
-    btn.disabled = true;
+    const payload = collectFn(say);
+    if (!payload) return;
+    const t = form.querySelector('[name="cf-turnstile-response"]');
+    if (t) payload["cf-turnstile-response"] = t.value;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
     say("Sending…");
     try {
       await send(payload);
       clearPending();
-      form.reset();
-      say("Got it — we’ll check it out and add it to the list.", "ok");
+      say(msgs.ok, "ok");
+      if (msgs.onSent) msgs.onSent();
     } catch (err) {
       if (err.answered) {
         if (err.retryable) savePending(payload);
@@ -285,7 +249,7 @@ function tone(value?: string): string {
         say(UNREACHABLE, "err");
       }
     } finally {
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
       if (window.turnstile) { try { window.turnstile.reset(); } catch {} }
     }
   });
@@ -296,14 +260,114 @@ function tone(value?: string): string {
     try {
       await send(pending);
       clearPending();
-      say("The one you sent last time went through.", "ok");
+      say(msgs.retried, "ok");
     } catch (err) {
-      if (err.answered && !err.retryable) {
-        clearPending();
-        say(err.message, "err");
-      }
+      if (err.answered && !err.retryable) { clearPending(); say(err.message, "err"); }
     }
   })();
+}
+
+/* ============================================================
+   NOTES — saved per vendor in this browser as they type, sent
+   together from the sticky bar.
+   ============================================================ */
+(function () {
+  const KEY = "otc_vendor_notes_v1";
+  const bar = document.getElementById("noteBar");
+  const countEl = document.getElementById("noteCount");
+  const wordEl = document.getElementById("noteWord");
+  const boxes = Array.from(document.querySelectorAll("textarea[data-note]"));
+
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
+  const write = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+
+  let notes = read();
+
+  function paint() {
+    const n = Object.keys(notes).length;
+    countEl.textContent = String(n);
+    wordEl.textContent = n === 1 ? "note" : "notes";
+    bar.hidden = n === 0;
+    boxes.forEach((b) => {
+      b.closest("li.v").classList.toggle("vhasnote", Boolean(notes[b.dataset.note]));
+    });
+  }
+
+  boxes.forEach((b) => {
+    const existing = notes[b.dataset.note];
+    if (existing) {
+      b.value = existing;
+      // Open the row so a note they already left is visible, not buried.
+      const d = b.closest("details");
+      if (d) d.open = true;
+    }
+    b.addEventListener("input", () => {
+      const v = b.value.trim();
+      if (v) notes[b.dataset.note] = v; else delete notes[b.dataset.note];
+      write(notes);
+      paint();
+    });
+  });
+
+  paint();
+
+  document.getElementById("btnClear").addEventListener("click", () => {
+    if (!confirm("Clear every note you've left on this page?")) return;
+    notes = {};
+    write(notes);
+    boxes.forEach((b) => { b.value = ""; });
+    paint();
+    bar.querySelector(".form-status").textContent = "";
+  });
+
+  scribeSender(
+    bar,
+    (say) => {
+      const entries = Object.entries(notes);
+      if (!entries.length) return null;
+      let who = localStorage.getItem("otc_vendor_notes_who") || "";
+      who = (prompt("Who are these from?", who) || "").trim();
+      if (!who) { say("We need a name so we know whose notes these are.", "err"); return null; }
+      localStorage.setItem("otc_vendor_notes_who", who);
+      return {
+        who,
+        noteCount: entries.length,
+        notes: entries.map(([vendor, note]) => vendor + "\n" + note).join("\n\n---\n\n"),
+      };
+    },
+    {
+      ok: "Thanks — got your notes. Keep adding and send again any time.",
+      retried: "Your last notes went through.",
+    },
+  );
+})();
+
+/* ============================================================
+   ADD A VENDOR
+   ============================================================ */
+(function () {
+  const form = document.getElementById("addForm");
+  scribeSender(
+    form,
+    (say) => {
+      const vendor = form.elements.vendor.value.trim();
+      const who = form.elements.who.value.trim();
+      if (!vendor) { say("Put the name of the software in first.", "err"); form.elements.vendor.focus(); return null; }
+      if (!who) { say("Add your name so we know who to come back to.", "err"); form.elements.who.focus(); return null; }
+      return {
+        vendor,
+        who,
+        link: form.elements.link.value.trim(),
+        why: form.elements.why.value.trim(),
+        email: form.elements.email.value.trim(),
+      };
+    },
+    {
+      ok: "Got it — we’ll check it out and add it to the list.",
+      retried: "The one you sent last time went through.",
+      onSent: () => form.reset(),
+    },
+  );
 })();
 </script>
 

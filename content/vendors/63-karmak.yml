@@ -3,7 +3,7 @@ what: Dealer management software for heavy truck dealerships.
 verdict: Ruled out
 buildOn: "Yes"
 trucks: Built for trucks
-cost: Enterprise. Not published.
+cost: 'Enterprise'
 why: >-
   Right industry, wrong size and wrong shape. This runs truck dealerships - parts counters,
   trucks for sale, service departments attached to all of it. OTC is a service shop, not a

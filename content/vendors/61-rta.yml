@@ -3,7 +3,7 @@ what: Fleet asset management - vehicles, service schedules, work orders.
 verdict: Ruled out
 buildOn: Need to ask
 trucks: Not a shop system
-cost: $11 per vehicle per month.
+cost: '$11/vehicle/mo'
 why: >-
   Priced per vehicle, which is the wrong model for OTC - we'd be paying for every truck in
   every customer's fleet. Same shape problem as Fleetio: it's for managing your own vehicles,

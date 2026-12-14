@@ -3,7 +3,7 @@ what: Long-established shop software. Runs on a Windows PC in the shop.
 verdict: Ruled out
 buildOn: "No"
 trucks: Cars mainly
-cost: n/a
+cost: ''
 why: >-
   It's a program installed on a computer in the shop, not a web system, and there's no general
   way for outside software to reach the data. A handful of named partners have connections;

@@ -3,7 +3,7 @@ what: Fleet maintenance software - for running your own trucks.
 verdict: Ruled out
 buildOn: "Yes"
 trucks: Not a shop system
-cost: Charged per vehicle.
+cost: 'Per vehicle'
 why: >-
   Wrong shape, not a bad product. It's for a company looking after its own trucks, so there's
   no way to bill a customer and no way for a customer to approve an estimate. Charged per
